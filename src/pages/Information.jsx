@@ -1,12 +1,13 @@
+import { ReviewNote } from "../components/ClientReview.jsx";
 import Container from "../components/Container.jsx";
 import CtaSection from "../components/CtaSection.jsx";
 import PageHero from "../components/PageHero.jsx";
 import PageSection from "../components/PageSection.jsx";
-import { sessions, sponsors } from "../data/siteContent.js";
+import { sessions } from "../data/siteContent.js";
 
 const costStats = [
   { value: "£4", label: "Per session" },
-  { value: "£10", label: "Annual membership" },
+  { value: "£5", label: "Annual membership" },
   { value: "3", label: "Sessions to try" },
 ];
 
@@ -69,8 +70,8 @@ export default function Information() {
           <div className="section-prose mt-6">
             <p>
               Each session carries a £4 attendance fee. After 3 sessions, new
-              members are required to pay a £10 membership fee if they wish to
-              continue. Thereafter, there is a £10 annual renewal.
+              members are required to pay a £5 membership fee if they wish to
+              continue. Thereafter, there is a £5 annual renewal.
             </p>
             <p>
               The Club has its own bank account and all monies are paid
@@ -106,6 +107,7 @@ export default function Information() {
           >
             WFA Laws of the Game →
           </a>
+          <ReviewNote id={2} className="mt-4" />
         </PageSection>
 
         <PageSection
@@ -121,43 +123,6 @@ export default function Information() {
             The Club is affiliated to both the Walking Football Association and
             Hampshire FA.
           </p>
-        </PageSection>
-
-        <PageSection eyebrow="Support us" title="Our sponsors" prose={false}>
-          <div className="section-prose">
-            <p>
-              We welcome financial sponsorship from supportive organisations and
-              business. In return, we provide coverage in local newspapers and
-              sometimes regional television.
-            </p>
-          </div>
-          <div className="mt-6 grid gap-3 sm:grid-cols-2">
-            {sponsors.map((sponsor) =>
-              sponsor.href ? (
-                <a
-                  key={sponsor.label}
-                  href={sponsor.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="card flex items-center justify-between gap-3 p-4 no-underline transition-colors hover:border-muted"
-                >
-                  <span className="font-semibold text-ink">
-                    {sponsor.label}
-                  </span>
-                  <span aria-hidden="true" className="text-brand">
-                    →
-                  </span>
-                </a>
-              ) : (
-                <div
-                  key={sponsor.label}
-                  className="card p-4 font-semibold text-ink"
-                >
-                  {sponsor.label}
-                </div>
-              ),
-            )}
-          </div>
         </PageSection>
 
         <PageSection

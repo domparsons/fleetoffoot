@@ -80,11 +80,14 @@ export const carouselImages = [
 
 export const homeArticles = [
   {
-    // TODO: add Juergen's book photo to this article via `images` (/images/2026/these-boots-book-cover.jpg).
     title: "2026 Quick Update",
     paragraphs: [
       "Our year end Christmas dinner saw us return for a second time to Fleet's Lismoyne Hotel. Juergen was the star of the evening with a literary cabaret and walking football themed quiz.",
       "Juergen has only recently made his author's debut with his amusing and instructive issue of These Boots Are Made For Walking and has plans for a follow up.",
+      {
+        src: "/images/2026/these-boots-book-cover.jpg",
+        alt: "Cover of These Boots Are Made for Walking by Jürgen Halten",
+      },
       "The 70+ league team has received some new members this year and at the midway stage sits in the middle of the table instead of on the bottom.",
       "2 of our members have played in the fledgling England 80 + squad. Adrian who is the captain and Jack.",
       "Club membership remains steady at the 50 mark. Typical session attendance is around 20 on a Tuesday and 12 on a Thursday.",
@@ -133,7 +136,7 @@ export const homeArticles = [
         heading: "The penalty area",
         paragraphs: [
           "A number of changes/clarifications.",
-          "A defender entering or goalkeeper leaving the penalty is only an offence when done deliberately.",
+          "A defender entering or goalkeeper leaving the penalty area is only an offence when done deliberately.",
           "A penalty taker can begin his approach 2 metres back.",
           "A penalty taker cannot feint to kick the ball having completed his approach but is allowed to feint during the approach.",
           "The penalty spot is 7 metres from the goal line.",
@@ -218,7 +221,7 @@ export const homeArticles = [
 export const homeStats = [
   { value: "2017", label: "Playing since" }, // "We first started playing in 2017"
   { value: "£4", label: "Per session" }, //     "Each session carries a £4 attendance fee"
-  { value: "£10", label: "Annual membership" }, // "£10 membership fee" / "£10 annual renewal"
+  { value: "£5", label: "Annual membership" }, // "£5 membership fee" / "£5 annual renewal"
   { value: "3G", label: "Outdoor pitches" }, //  "We play exclusively outdoors on 3G surfaces"
 ];
 
@@ -240,17 +243,4 @@ export const contactMethods = [
     value: "+44 7799 664454",
     href: "sms:+447799664454",
   },
-];
-
-export const sponsors = [
-  {
-    href: "https://www.specsavers.co.uk/stores/fleet",
-    label: "Specsavers, Fleet",
-  },
-  { href: "https://www.everyoneactive.com", label: "Everyone Active" },
-  {
-    href: "https://www.exchequercrookham.co.uk",
-    label: "The Exchequer, Crookham Village",
-  },
-  { label: "RM Carpets" },
 ];

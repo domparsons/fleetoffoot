@@ -30,9 +30,6 @@ export default function Hero() {
           <Link to="/information" className="btn btn-primary">
             Information
           </Link>
-          <Link to="/annual-tournament" className="btn btn-ghost-dark">
-            Annual Tournament
-          </Link>
         </div>
       </div>
     </section>

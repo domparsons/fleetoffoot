@@ -4,8 +4,6 @@ import { NavLink } from "react-router-dom";
 const links = [
   { to: "/", label: "Home" },
   { to: "/information", label: "Information" },
-  { to: "/annual-tournament", label: "Annual Tournament" },
-  { to: "/women", label: "Women" },
 ];
 
 const desktopLinkClass = ({ isActive }) =>

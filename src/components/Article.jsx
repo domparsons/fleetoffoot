@@ -1,3 +1,6 @@
+import { Fragment } from "react";
+import { ReviewNoteFor } from "./ClientReview.jsx";
+
 export default function Article({
   title,
   paragraphs = [],
@@ -8,10 +11,24 @@ export default function Article({
   return (
     <article className="card p-6 md:p-8">
       {title ? <h3 className="text-2xl text-ink">{title}</h3> : null}
-      <div className="mt-3 space-y-4 text-base leading-relaxed text-body md:text-lg">
-        {paragraphs.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
+      <div className="mt-3 flow-root space-y-4 text-base leading-relaxed text-body md:text-lg">
+        {/* An entry is either text or an image ({ src, alt }) shown in place. */}
+        {paragraphs.map((paragraph) =>
+          paragraph.src ? (
+            <img
+              key={paragraph.src}
+              src={paragraph.src}
+              alt={paragraph.alt}
+              className="mx-auto aspect-[18/25] w-full max-w-60 rounded-xl border border-border object-cover shadow-card sm:float-right sm:mb-4 sm:ml-8 sm:mt-1 sm:w-60"
+              loading="lazy"
+            />
+          ) : (
+            <Fragment key={paragraph}>
+              <p>{paragraph}</p>
+              <ReviewNoteFor content={paragraph} />
+            </Fragment>
+          ),
+        )}
       </div>
       {sections.map((section) => (
         <div
@@ -27,7 +44,10 @@ export default function Article({
           ) : null}
           <div className="space-y-4 text-base leading-relaxed text-body md:text-lg">
             {section.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+              <Fragment key={paragraph}>
+                <p>{paragraph}</p>
+                <ReviewNoteFor content={paragraph} />
+              </Fragment>
             ))}
           </div>
         </div>
@@ -40,13 +60,15 @@ export default function Article({
           }`}
         >
           {images.map((image) => (
-            <img
-              key={image.src}
-              src={image.src}
-              alt={image.alt}
-              className="w-full rounded-xl border border-border object-cover"
-              loading="lazy"
-            />
+            <div key={image.src}>
+              <img
+                src={image.src}
+                alt={image.alt}
+                className="w-full rounded-xl border border-border object-cover"
+                loading="lazy"
+              />
+              <ReviewNoteFor content={image.src} className="mt-3" />
+            </div>
           ))}
         </div>
       ) : null}

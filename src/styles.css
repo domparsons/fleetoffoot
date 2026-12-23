@@ -197,7 +197,7 @@
     text-decoration: underline;
   }
 
-  /* Long-form page content (Information / Women / Tournament etc.) */
+  /* Long-form page content (Information etc.) */
   .section-prose {
     color: var(--color-body);
     font-size: 1.0625rem;
