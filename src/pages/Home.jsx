@@ -28,9 +28,10 @@ export default function Home() {
         <div className="mt-10 space-y-6">
           {homeArticles.map((article) => (
             <Article
-              key={article.title}
+              key={article.title ?? "photos"}
               title={article.title}
               paragraphs={article.paragraphs}
+              sections={article.sections}
               images={article.images}
             >
               {article.links ? (

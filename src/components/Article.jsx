@@ -1,6 +1,7 @@
 export default function Article({
   title,
   paragraphs = [],
+  sections = [],
   images = [],
   children,
 }) {
@@ -12,6 +13,25 @@ export default function Article({
           <p key={paragraph}>{paragraph}</p>
         ))}
       </div>
+      {sections.map((section) => (
+        <div
+          key={section.heading ?? section.paragraphs[0]}
+          className={
+            section.heading ? "mt-8" : "mt-8 border-t border-border pt-6"
+          }
+        >
+          {section.heading ? (
+            <h4 className="mb-3 text-lg text-ink md:text-xl">
+              {section.heading}
+            </h4>
+          ) : null}
+          <div className="space-y-4 text-base leading-relaxed text-body md:text-lg">
+            {section.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </div>
+      ))}
       {children}
       {images.length > 0 ? (
         <div
