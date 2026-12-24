@@ -1,4 +1,3 @@
-import { ReviewNote } from "../components/ClientReview.jsx";
 import Container from "../components/Container.jsx";
 import CtaSection from "../components/CtaSection.jsx";
 import PageHero from "../components/PageHero.jsx";
@@ -89,25 +88,11 @@ export default function Information() {
               sections with 2 minutes rest in between.
             </p>
             <p>
-              We play in accordance with the rules of the Walking Football
-              Association, modified only by adherence to Hampshire FA's adoption
-              of a 3 touch rule.
-            </p>
-            <p>
               The WFA and our Club promote walking football as a predominately
               non-contact sport where players can exercise in a competitive but
               safe environment showing mutual respect.
             </p>
           </div>
-          <a
-            href="https://thewfa.co.uk/laws-of-the-game/"
-            target="_blank"
-            rel="noreferrer"
-            className="btn btn-ghost mt-6"
-          >
-            WFA Laws of the Game →
-          </a>
-          <ReviewNote id={2} className="mt-4" />
         </PageSection>
 
         <PageSection

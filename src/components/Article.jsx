@@ -1,6 +1,3 @@
-import { Fragment } from "react";
-import { ReviewNoteFor } from "./ClientReview.jsx";
-
 export default function Article({
   title,
   paragraphs = [],
@@ -23,10 +20,7 @@ export default function Article({
               loading="lazy"
             />
           ) : (
-            <Fragment key={paragraph}>
-              <p>{paragraph}</p>
-              <ReviewNoteFor content={paragraph} />
-            </Fragment>
+            <p key={paragraph}>{paragraph}</p>
           ),
         )}
       </div>
@@ -43,12 +37,26 @@ export default function Article({
             </h4>
           ) : null}
           <div className="space-y-4 text-base leading-relaxed text-body md:text-lg">
-            {section.paragraphs.map((paragraph) => (
-              <Fragment key={paragraph}>
-                <p>{paragraph}</p>
-                <ReviewNoteFor content={paragraph} />
-              </Fragment>
-            ))}
+            {/* An entry is either text or a sentence ending in a link
+                ({ text, link: { label, href } }). */}
+            {section.paragraphs.map((paragraph) =>
+              typeof paragraph === "string" ? (
+                <p key={paragraph}>{paragraph}</p>
+              ) : (
+                <p key={paragraph.text}>
+                  {paragraph.text}{" "}
+                  <a
+                    href={paragraph.link.href}
+                    className="text-link"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {paragraph.link.label}
+                  </a>
+                  .
+                </p>
+              ),
+            )}
           </div>
         </div>
       ))}
@@ -60,15 +68,13 @@ export default function Article({
           }`}
         >
           {images.map((image) => (
-            <div key={image.src}>
-              <img
-                src={image.src}
-                alt={image.alt}
-                className="w-full rounded-xl border border-border object-cover"
-                loading="lazy"
-              />
-              <ReviewNoteFor content={image.src} className="mt-3" />
-            </div>
+            <img
+              key={image.src}
+              src={image.src}
+              alt={image.alt}
+              className="w-full rounded-xl border border-border object-cover"
+              loading="lazy"
+            />
           ))}
         </div>
       ) : null}

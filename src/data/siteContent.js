@@ -161,8 +161,10 @@ export const homeArticles = [
         // Closing remarks, not part of "Clothing".
         paragraphs: [
           "There are, additionally, new rules covering both individual and team liability for accumulated non walking/physical contact infringements which result in sin binning, expulsion and penalty awards, as appropriate. These are over cumbersome for Club sessions but will be encountered by those playing in competitive tournaments.",
-          // TODO: replace the placeholder with the real link once the club supplies it.
-          "The full text of the new laws can be found at LINK TO BE ADDED.",
+          {
+            text: "The full text of the new laws can be found",
+            link: { label: "here", href: "/files/laws-of-the-game-2026.pdf" },
+          },
         ],
       },
     ],

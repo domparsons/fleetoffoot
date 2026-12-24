@@ -1,7 +1,6 @@
 import AboutSection from "../components/AboutSection.jsx";
 import Article from "../components/Article.jsx";
 import Carousel from "../components/Carousel.jsx";
-import { ReviewChecklist } from "../components/ClientReview.jsx";
 import Container from "../components/Container.jsx";
 import CtaSection from "../components/CtaSection.jsx";
 import Hero from "../components/Hero.jsx";
@@ -12,7 +11,6 @@ import { carouselImages, homeArticles } from "../data/siteContent.js";
 export default function Home() {
   return (
     <>
-      <ReviewChecklist />
       <Hero />
       <StatsBar />
       <AboutSection />
