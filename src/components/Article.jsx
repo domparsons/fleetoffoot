@@ -1,14 +1,65 @@
-export default function Article({ title, paragraphs = [], images = [], children }) {
+export default function Article({
+  title,
+  paragraphs = [],
+  sections = [],
+  images = [],
+  children,
+}) {
   return (
-    <article className="mt-10 border-t border-border pt-10 first:mt-0 first:border-0 first:pt-0">
-      {title ? (
-        <h2 className="text-2xl md:text-3xl">{title}</h2>
-      ) : null}
-      <div className="mt-3 space-y-4 text-base leading-relaxed text-body md:text-lg">
-        {paragraphs.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
+    <article className="card p-6 md:p-8">
+      {title ? <h3 className="text-2xl text-ink">{title}</h3> : null}
+      <div className="mt-3 flow-root space-y-4 text-base leading-relaxed text-body md:text-lg">
+        {/* An entry is either text or an image ({ src, alt }) shown in place. */}
+        {paragraphs.map((paragraph) =>
+          paragraph.src ? (
+            <img
+              key={paragraph.src}
+              src={paragraph.src}
+              alt={paragraph.alt}
+              className="mx-auto aspect-[18/25] w-full max-w-60 rounded-xl border border-border object-cover shadow-card sm:float-right sm:mb-4 sm:ml-8 sm:mt-1 sm:w-60"
+              loading="lazy"
+            />
+          ) : (
+            <p key={paragraph}>{paragraph}</p>
+          ),
+        )}
       </div>
+      {sections.map((section) => (
+        <div
+          key={section.heading ?? section.paragraphs[0]}
+          className={
+            section.heading ? "mt-8" : "mt-8 border-t border-border pt-6"
+          }
+        >
+          {section.heading ? (
+            <h4 className="mb-3 text-lg text-ink md:text-xl">
+              {section.heading}
+            </h4>
+          ) : null}
+          <div className="space-y-4 text-base leading-relaxed text-body md:text-lg">
+            {/* An entry is either text or a sentence ending in a link
+                ({ text, link: { label, href } }). */}
+            {section.paragraphs.map((paragraph) =>
+              typeof paragraph === "string" ? (
+                <p key={paragraph}>{paragraph}</p>
+              ) : (
+                <p key={paragraph.text}>
+                  {paragraph.text}{" "}
+                  <a
+                    href={paragraph.link.href}
+                    className="text-link"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {paragraph.link.label}
+                  </a>
+                  .
+                </p>
+              ),
+            )}
+          </div>
+        </div>
+      ))}
       {children}
       {images.length > 0 ? (
         <div
@@ -21,7 +72,7 @@ export default function Article({ title, paragraphs = [], images = [], children 
               key={image.src}
               src={image.src}
               alt={image.alt}
-              className="w-full rounded-2xl border border-border object-cover shadow-card"
+              className="w-full rounded-xl border border-border object-cover"
               loading="lazy"
             />
           ))}

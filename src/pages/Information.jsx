@@ -1,110 +1,144 @@
+import Container from "../components/Container.jsx";
+import CtaSection from "../components/CtaSection.jsx";
+import PageHero from "../components/PageHero.jsx";
 import PageSection from "../components/PageSection.jsx";
-import { sponsors } from "../data/siteContent.js";
+import { sessions } from "../data/siteContent.js";
+
+const costStats = [
+  { value: "£4", label: "Per session" },
+  { value: "£5", label: "Annual membership" },
+  { value: "3", label: "Sessions to try" },
+];
 
 export default function Information() {
   return (
     <>
-      <PageSection title="Information">
-        <p>We operate out of the Hart Leisure Centre in Hitches Lane.</p>
-        <p>
-          We play exclusively outdoors on 3G surfaces, using either the 5 aside cages
-          or areas of the full size pitch.
-        </p>
-        <p>Sessions are every week as follows:</p>
-        <ul>
-          <li>Tuesday, 2pm start. Normally on the main pitch.</li>
-          <li>Thursday, 2pm start. Usually in one of the cages.</li>
-        </ul>
-        <p>Sessions are mostly men, but ladies can play.</p>
-      </PageSection>
+      <PageHero
+        eyebrow="Club information"
+        title="Everything you need to play"
+        intro="Where we play, when we play, what it costs, and how the club is run."
+        image="/images/carousel/016.JPG"
+      />
 
-      <PageSection title="On Field Activities">
-        <p>
-          Playing is centred around the above sessions, which begin with a warm-up
-          followed by typically 5 or 6 aside games in 10 minute sections with 2
-          minutes rest in between.
-        </p>
-        <p>
-          We play in accordance with the rules of the Walking Football Association,
-          modified only by adherence to Hampshire FA's adoption of a 3 touch rule.
-        </p>
-        <p>
-          <a href="https://thewfa.co.uk/laws-of-the-game/" target="_blank" rel="noreferrer">
-            WFA Laws of the Game
-          </a>
-        </p>
-        <p>
-          The WFA and our Club promote walking football as a predominately non-contact
-          sport where players can exercise in a competitive but safe environment
-          showing mutual respect.
-        </p>
-      </PageSection>
-
-      <PageSection title="Cost of Membership">
-        <p>
-          Each session carries a £4 attendance fee. After 3 sessions, new members are
-          required to pay a £10 membership fee if they wish to continue. Thereafter,
-          there is a £10 annual renewal.
-        </p>
-        <p>The Club has its own bank account and all monies are paid electronically into it.</p>
-        <p>Club account details: 40-21-27 / 71586602.</p>
-      </PageSection>
-
-      <PageSection title="Club History and Organisation">
-        <p>
-          We first started playing in 2017, coinciding with the opening of Fleet's new
-          leisure centre. With membership numbers growing at a steady rate, we were
-          soon able to assume formal club status.
-        </p>
-        <p>The Club is affiliated to both the Walking Football Association and Hampshire FA.</p>
-        <p>
-          For more information or if you would like to join us, contact Robin by email{" "}
-          <a href="mailto:robglen37@yahoo.co.uk">here</a> or text{" "}
-          <a href="sms:+447799664454">+447799664454</a>.
-        </p>
-      </PageSection>
-
-      <PageSection title="Our Sponsors">
-        <p>
-          We welcome financial sponsorship from supportive organisations and business.
-          In return, we provide coverage in local newspapers and sometimes regional
-          television.
-        </p>
-        <ul>
-          {sponsors.map((sponsor) => (
-            <li key={sponsor.label}>
-              {sponsor.href ? (
-                <a href={sponsor.href} target="_blank" rel="noreferrer">
-                  {sponsor.label}
-                </a>
-              ) : (
-                sponsor.label
-              )}
-            </li>
-          ))}
-        </ul>
-      </PageSection>
-
-      <PageSection title="Club Constitution">
-        <a
-          href="/files/Club Constitution.pdf"
-          className="card flex w-full max-w-xl items-center gap-4 p-4 no-underline transition-colors hover:border-muted"
-          target="_blank"
-          rel="noreferrer"
+      <Container>
+        <PageSection
+          eyebrow="Sessions"
+          title="Where and when we play"
+          prose={false}
         >
-          <span
-            className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-navy text-xs font-bold text-white"
-            aria-hidden="true"
+          <div className="section-prose">
+            <p>We operate out of the Hart Leisure Centre in Hitches Lane.</p>
+            <p>
+              We play exclusively outdoors on 3G surfaces, using either the 5
+              aside cages or areas of the full size pitch.
+            </p>
+          </div>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            {sessions.map((session) => (
+              <div key={session.day} className="card p-6">
+                <p className="eyebrow">{session.day}</p>
+                <p className="mt-3 text-xl font-bold text-ink">
+                  {session.time}
+                </p>
+                <p className="mt-1 text-body">{session.place}</p>
+              </div>
+            ))}
+          </div>
+          <div className="section-prose mt-6">
+            <p>Sessions are mostly men, but ladies can play.</p>
+          </div>
+        </PageSection>
+
+        <PageSection
+          eyebrow="Membership"
+          title="Cost of membership"
+          prose={false}
+        >
+          <div className="grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-border bg-border">
+            {costStats.map((stat) => (
+              <div key={stat.label} className="bg-surface p-5 text-center">
+                <div className="text-2xl font-extrabold text-ink md:text-3xl">
+                  {stat.value}
+                </div>
+                <div className="mt-1 text-xs font-semibold uppercase tracking-[0.12em] text-muted">
+                  {stat.label}
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="section-prose mt-6">
+            <p>
+              Each session carries a £4 attendance fee. After 3 sessions, new
+              members are required to pay a £5 membership fee if they wish to
+              continue. Thereafter, there is a £5 annual renewal.
+            </p>
+            <p>
+              The Club has its own bank account and all monies are paid
+              electronically into it.
+            </p>
+            <p>Club account details: 40-21-27 / 71586602.</p>
+          </div>
+        </PageSection>
+
+        <PageSection eyebrow="How we play" title="On the field" prose={false}>
+          <div className="section-prose">
+            <p>
+              Playing is centred around the above sessions, which begin with a
+              warm-up followed by typically 5 or 6 aside games in 10 minute
+              sections with 2 minutes rest in between.
+            </p>
+            <p>
+              The WFA and our Club promote walking football as a predominately
+              non-contact sport where players can exercise in a competitive but
+              safe environment showing mutual respect.
+            </p>
+          </div>
+        </PageSection>
+
+        <PageSection
+          eyebrow="About the club"
+          title="Club history and organisation"
+        >
+          <p>
+            We first started playing in 2017, coinciding with the opening of
+            Fleet's new leisure centre. With membership numbers growing at a
+            steady rate, we were soon able to assume formal club status.
+          </p>
+          <p>
+            The Club is affiliated to both the Walking Football Association and
+            Hampshire FA.
+          </p>
+        </PageSection>
+
+        <PageSection
+          eyebrow="Documents"
+          title="Club constitution"
+          prose={false}
+        >
+          <a
+            href="/files/Club Constitution.pdf"
+            className="card flex w-full max-w-xl items-center gap-4 p-4 no-underline transition-colors hover:border-muted"
+            target="_blank"
+            rel="noreferrer"
           >
-            PDF
-          </span>
-          <span className="flex min-w-0 flex-1 flex-col">
-            <span className="font-semibold text-ink">Club Constitution</span>
-            <span className="text-sm text-muted">PDF document · 50 KB</span>
-          </span>
-          <span className="hidden flex-none text-sm font-medium text-brand sm:inline">Open</span>
-        </a>
-      </PageSection>
+            <span
+              className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-navy text-xs font-bold text-white"
+              aria-hidden="true"
+            >
+              PDF
+            </span>
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="font-semibold text-ink">Club Constitution</span>
+              <span className="text-sm text-muted">PDF document · 50 KB</span>
+            </span>
+            <span className="hidden flex-none text-sm font-medium text-brand sm:inline">
+              Open
+            </span>
+          </a>
+        </PageSection>
+      </Container>
+
+      <CtaSection />
     </>
   );
 }
