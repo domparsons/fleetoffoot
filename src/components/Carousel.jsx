@@ -93,13 +93,16 @@ export default function Carousel({ images }) {
               onClick={isNeighbour ? () => goTo(index) : undefined}
               aria-hidden={!isCenter}
             >
-              <img
-                src={image.src}
-                className="h-full w-full object-cover"
-                alt={image.alt}
-                loading={index === 0 ? "eager" : "lazy"}
-                draggable="false"
-              />
+              {/* Slides further out are invisible, so skip their downloads. */}
+              {Math.abs(offset) <= 2 ? (
+                <img
+                  src={image.src}
+                  className="h-full w-full object-cover"
+                  alt={image.alt}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  draggable="false"
+                />
+              ) : null}
               {!isCenter ? (
                 <div
                   className="absolute inset-0 bg-navy/30"

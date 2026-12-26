@@ -16,6 +16,8 @@ export default function Article({
               key={paragraph.src}
               src={paragraph.src}
               alt={paragraph.alt}
+              width={paragraph.width}
+              height={paragraph.height}
               className="mx-auto aspect-[18/25] w-full max-w-60 rounded-xl border border-border object-cover shadow-card sm:float-right sm:mb-4 sm:ml-8 sm:mt-1 sm:w-60"
               loading="lazy"
             />
@@ -72,6 +74,8 @@ export default function Article({
               key={image.src}
               src={image.src}
               alt={image.alt}
+              width={image.width}
+              height={image.height}
               className="w-full rounded-xl border border-border object-cover"
               loading="lazy"
             />

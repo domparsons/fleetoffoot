@@ -1,43 +1,21 @@
 import React from "react";
-import { createRoot } from "react-dom/client";
-import {
-  BrowserRouter,
-  Navigate,
-  Route,
-  Routes,
-  useLocation,
-} from "react-router-dom";
-import AppLayout from "./components/AppLayout.jsx";
-import Home from "./pages/Home.jsx";
-import Information from "./pages/Information.jsx";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import App from "./App.jsx";
 import "./styles.css";
 
-const legacyRedirect = sessionStorage.getItem("redirect");
-
-if (legacyRedirect) {
-  sessionStorage.removeItem("redirect");
-  window.history.replaceState(null, "", legacyRedirect);
-}
-
-function LegacyRedirect({ to }) {
-  const location = useLocation();
-  return <Navigate to={`${to}${location.search}${location.hash}`} replace />;
-}
-
-createRoot(document.getElementById("root")).render(
+const root = document.getElementById("root");
+const app = (
   <React.StrictMode>
     <BrowserRouter>
-      <Routes>
-        <Route element={<AppLayout />}>
-          <Route index element={<Home />} />
-          <Route path="information" element={<Information />} />
-          <Route
-            path="information.html"
-            element={<LegacyRedirect to="/information" />}
-          />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Route>
-      </Routes>
+      <App />
     </BrowserRouter>
-  </React.StrictMode>,
+  </React.StrictMode>
 );
+
+// Built pages arrive pre-rendered; the dev server sends an empty root.
+if (root.firstElementChild) {
+  hydrateRoot(root, app);
+} else {
+  createRoot(root).render(app);
+}
