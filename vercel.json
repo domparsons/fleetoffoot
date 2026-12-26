@@ -3,9 +3,8 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/womens.html", "destination": "/", "permanent": true },
+    { "source": "/womens", "destination": "/", "permanent": true },
     { "source": "/women", "destination": "/", "permanent": true },
-    { "source": "/annual-tournament.html", "destination": "/", "permanent": true },
     { "source": "/annual-tournament", "destination": "/", "permanent": true }
   ],
   "headers": [
