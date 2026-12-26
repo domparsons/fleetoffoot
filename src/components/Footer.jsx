@@ -6,6 +6,8 @@ export default function Footer() {
           <img
             src="/images/logo.png"
             alt=""
+            width="480"
+            height="283"
             className="h-8 w-auto"
             aria-hidden="true"
           />

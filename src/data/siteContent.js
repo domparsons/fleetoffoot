@@ -86,6 +86,8 @@ export const homeArticles = [
       "Juergen has only recently made his author's debut with his amusing and instructive issue of These Boots Are Made For Walking and has plans for a follow up.",
       {
         src: "/images/2026/these-boots-book-cover.jpg",
+        width: 1920,
+        height: 3411,
         alt: "Cover of These Boots Are Made for Walking by Jürgen Halten",
       },
       "The 70+ league team has received some new members this year and at the midway stage sits in the middle of the table instead of on the bottom.",
@@ -174,42 +176,62 @@ export const homeArticles = [
     images: [
       {
         src: "/images/cup-report.jpg",
+        width: 1400,
+        height: 875,
         alt: "Fleet of Foot 70 plus cup squad",
       },
       {
         src: "/images/cup-capers-3.jpg",
+        width: 320,
+        height: 240,
         alt: "Fleet of Foot 65 plus cup squad",
       },
       {
         src: "/images/cup-capers.jpg",
+        width: 1400,
+        height: 981,
         alt: "Fleet of Foot 70 plus cup squad after the Rivermead match",
       },
       {
         src: "/images/cup-capers-2.jpg",
+        width: 1400,
+        height: 1095,
         alt: "Fleet of Foot 60 plus cup squad",
       },
       {
         src: "/images/methodshift/methodshift.JPG",
+        width: 1400,
+        height: 933,
         alt: "Fleet of Foot players modelling the Methodshift kit",
       },
       {
         src: "/images/2022/2022-1.jpg",
+        width: 320,
+        height: 240,
         alt: "Fleet of Foot members in action in 2022",
       },
       {
         src: "/images/2022/2022-2.jpg",
+        width: 1400,
+        height: 1050,
         alt: "Fleet of Foot 2022 club photo",
       },
       {
         src: "/images/2022/2022-3.jpg",
+        width: 1400,
+        height: 1050,
         alt: "Fleet of Foot players after a 2022 session",
       },
       {
-        src: "/images/womens/sueElaine1.png",
+        src: "/images/womens/sueElaine1.jpg",
+        width: 1400,
+        height: 948,
         alt: "Sue and Elaine after South 50 plus Ladies squad selection",
       },
       {
         src: "/images/portsmouth70+/portsmouth70+.jpg",
+        width: 1400,
+        height: 838,
         alt: "Fleet of Foot at the Portsmouth 70 plus tournament",
       },
     ],

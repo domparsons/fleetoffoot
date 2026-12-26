@@ -39,6 +39,8 @@ export default function Header() {
           <img
             src="/images/logo.png"
             alt="Fleet of Foot"
+            width="480"
+            height="283"
             className="h-8 w-auto md:h-10"
           />
         </NavLink>
