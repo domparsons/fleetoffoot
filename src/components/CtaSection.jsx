@@ -1,4 +1,5 @@
 import { contactMethods } from "../data/siteContent.js";
+import AudioPlayer from "./AudioPlayer.jsx";
 
 export default function CtaSection() {
   return (
@@ -34,6 +35,14 @@ export default function CtaSection() {
               </span>
             </a>
           ))}
+        </div>
+
+        <div className="mt-10 max-w-2xl">
+          <p className="eyebrow eyebrow-on-dark mb-3">Have a listen</p>
+          <AudioPlayer
+            src="/files/its-only-walking-football.mp3"
+            title="It's Only Walking Football"
+          />
         </div>
       </div>
     </section>
