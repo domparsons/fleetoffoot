@@ -1,5 +1,9 @@
 import { useEffect, useId, useState } from "react";
 
+// How many photos to load on each side of the active one. The carousel loops, so
+// on first load this covers the last few photos as well as the first few.
+const PRELOAD_DISTANCE = 3;
+
 // Position of each slide relative to the active one, wrapped to the nearest
 // direction so the cover-flow loops smoothly (e.g. last → first).
 function relativeOffset(index, current, total) {
@@ -94,12 +98,13 @@ export default function Carousel({ images }) {
               aria-hidden={!isCenter}
             >
               {/* Slides further out are invisible, so skip their downloads. */}
-              {Math.abs(offset) <= 2 ? (
+              {Math.abs(offset) <= PRELOAD_DISTANCE ? (
                 <img
                   src={image.src}
                   className="h-full w-full object-cover"
                   alt={image.alt}
-                  loading={index === 0 ? "eager" : "lazy"}
+                  loading="eager"
+                  fetchPriority={isCenter ? "auto" : "low"}
                   draggable="false"
                 />
               ) : null}
