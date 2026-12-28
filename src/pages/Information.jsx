@@ -76,7 +76,6 @@ export default function Information() {
               The Club has its own bank account and all monies are paid
               electronically into it.
             </p>
-            <p data-nosnippet>Club account details: 40-21-27 / 71586602.</p>
           </div>
         </PageSection>
 
